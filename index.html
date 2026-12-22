@@ -6,7 +6,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>টাকার ব্যাংক </title>
+    <title>Money King - মানি কিং</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -16,28 +16,28 @@
 
         :root{
           --tb-ink:#153b2e;--tb-muted:#6c8277;--tb-line:#dcece2;
-          --tb-green:#087f5b;--tb-deep:#064e3b;--tb-card:#ffffff;--tb-bg:#f2f9f4;
+          --tb-green:#087f5b;--tb-deep:#064e3b;--tb-gold:#d97706;--tb-card:#ffffff;--tb-bg:#f2f9f4;
         }
         body.dark-vault{
           --tb-ink:#f1f5f9;--tb-muted:#94a3b8;--tb-line:rgba(255,255,255,.11);
-          --tb-green:#10b981;--tb-deep:#064e3b;--tb-card:rgba(16,24,39,.92);--tb-bg:#070b14;
+          --tb-green:#10b981;--tb-deep:#064e3b;--tb-gold:#fbbf24;--tb-card:rgba(16,24,39,.92);--tb-bg:#070b14;
         }
         body{
           background:
-            radial-gradient(circle at 12% 0%,rgba(16,185,129,.14),transparent 36%),
-            radial-gradient(circle at 95% 12%,rgba(245,158,11,.12),transparent 32%),
+            radial-gradient(circle at 12% 0%,rgba(245,158,11,.16),transparent 36%),
+            radial-gradient(circle at 95% 12%,rgba(16,185,129,.14),transparent 32%),
             var(--tb-bg);
           color:var(--tb-ink);overflow-x:hidden;transition:background .25s,color .25s;
         }
 
         header{position:sticky;top:0;z-index:40;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(18px);border-bottom:1px solid var(--tb-line);background:rgba(248,253,250,.9)}
         body.dark-vault header{background:rgba(7,11,20,.88)}
-        .tb-bank-logo{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;color:#fff;background:linear-gradient(145deg,#065f46,#10b981);box-shadow:0 8px 20px rgba(8,127,91,.25)}
+        .tb-bank-logo{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;color:#111827;background:linear-gradient(145deg,#fbbf24,#f59e0b,#d97706);box-shadow:0 8px 20px rgba(245,158,11,.3)}
         .tb-pill{background:rgba(8,127,91,.11);color:#087f5b;border:1px solid rgba(8,127,91,.22);border-radius:12px;padding:7px 11px;font-size:12px;font-weight:900;display:inline-flex;align-items:center;gap:4px}
         body.dark-vault .tb-pill{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:rgba(16,185,129,.3)}
 
-        .ticker-wrap{overflow:hidden;border-bottom:1px solid var(--tb-line);background:rgba(8,127,91,.06);padding:6px 0}
-        .ticker-track{display:flex;gap:28px;white-space:nowrap;animation:tickerMove 24s linear infinite;font-size:11px;font-weight:700;color:var(--tb-green)}
+        .ticker-wrap{overflow:hidden;border-bottom:1px solid var(--tb-line);background:rgba(245,158,11,.08);padding:6px 0}
+        .ticker-track{display:flex;gap:28px;white-space:nowrap;animation:tickerMove 24s linear infinite;font-size:11px;font-weight:700;color:var(--tb-gold)}
         @keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
         main{padding:16px 14px 115px;max-width:520px;margin:0 auto}
@@ -47,14 +47,16 @@
         .tb-card{background:var(--tb-card);border:1px solid var(--tb-line);border-radius:22px;padding:16px;box-shadow:0 10px 26px rgba(15,65,42,.05)}
         body.dark-vault .tb-card{box-shadow:0 14px 32px rgba(0,0,0,.35)}
 
-        .tb-wallet-panel{position:relative;overflow:hidden;padding:21px;border-radius:26px;color:#fff;background:radial-gradient(circle at 92% 10%,rgba(253,224,71,.22),transparent 30%),linear-gradient(135deg,#053b2c 0%,#087f5b 55%,#14a878 100%);box-shadow:0 18px 36px rgba(6,92,62,.24)}
+        .tb-wallet-panel{position:relative;overflow:hidden;padding:21px;border-radius:26px;color:#fff;background:radial-gradient(circle at 92% 10%,rgba(253,224,71,.28),transparent 32%),linear-gradient(135deg,#042f2e 0%,#065f46 50%,#059669 100%);box-shadow:0 18px 36px rgba(6,92,62,.28)}
         .tb-wallet-amount{font-size:38px;font-weight:950;line-height:1.1;font-variant-numeric:tabular-nums}
 
         .btn-green{background:linear-gradient(110deg,#087f5b,#10b981);color:#fff;border-radius:14px;font-weight:900;box-shadow:0 8px 18px rgba(8,127,91,.22);transition:transform .14s}
         .btn-green:active{transform:scale(.97)}
         .btn-green:disabled{opacity:.48;cursor:not-allowed}
 
-        .btn-gold{background:linear-gradient(110deg,#d97706,#f59e0b,#fbbf24);color:#111827;border-radius:14px;font-weight:950;box-shadow:0 8px 20px rgba(245,158,11,.25)}
+        .btn-gold{background:linear-gradient(110deg,#d97706,#f59e0b,#fbbf24);color:#111827;border-radius:14px;font-weight:950;box-shadow:0 8px 20px rgba(245,158,11,.25);transition:transform .14s}
+        .btn-gold:active{transform:scale(.97)}
+        .btn-gold:disabled{opacity:.5;cursor:not-allowed}
 
         .streak-day{border-radius:12px;padding:7px 3px;text-align:center;border:1px solid var(--tb-line);background:rgba(8,127,91,.04)}
         .streak-day.done{border-color:#10b981;background:rgba(16,185,129,.16)}
@@ -64,12 +66,20 @@
         .mystery-box:active{transform:scale(.95)}
         .mystery-box.opened{border-style:solid;border-color:#10b981;background:rgba(16,185,129,.12);opacity:.85}
 
+        .scratch-card{position:relative;border-radius:20px;padding:22px 16px;text-align:center;background:linear-gradient(135deg,#f59e0b,#fbbf24,#fde047);color:#111827;border:2px dashed #92400e;cursor:pointer;transition:transform .18s}
+        .scratch-card:active{transform:scale(.97)}
+        .scratch-card.scratched{background:linear-gradient(135deg,#064e3b,#087f5b);color:#fff;border:2px solid #10b981;cursor:default}
+
+        .dice-box{width:68px;height:68px;margin:0 auto;border-radius:18px;display:grid;place-items:center;font-size:36px;background:linear-gradient(145deg,#fef3c7,#fde68a);border:2px solid #f59e0b;box-shadow:0 8px 18px rgba(245,158,11,.2)}
+        .dice-spin{animation:diceBounce .4s ease-in-out infinite}
+        @keyframes diceBounce{0%,100%{transform:rotate(0deg) scale(1)}50%{transform:rotate(18deg) scale(1.08)}}
+
         .cat-tab{padding:6px 12px;border-radius:999px;font-size:10px;font-weight:800;border:1px solid var(--tb-line);background:var(--tb-card);color:var(--tb-muted);white-space:nowrap}
         .cat-tab.active{background:#087f5b;color:#fff;border-color:#087f5b}
 
         .wheel-wrap{position:relative;width:228px;height:228px;margin:0 auto}
         .wheel-pointer{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:22px solid #f59e0b;z-index:10}
-        #spin-wheel{width:100%;height:100%;border-radius:50%;transition:transform 4.1s cubic-bezier(.14,.86,.18,1);box-shadow:0 0 0 5px rgba(16,185,129,.22),0 14px 32px rgba(0,0,0,.22)}
+        #spin-wheel{width:100%;height:100%;border-radius:50%;transition:transform 4.1s cubic-bezier(.14,.86,.18,1);box-shadow:0 0 0 5px rgba(245,158,11,.28),0 14px 32px rgba(0,0,0,.22)}
 
         .tb-payment-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
         .tb-method-card{padding:12px;display:flex;align-items:center;gap:10px;border:1.5px solid var(--tb-line);border-radius:16px;background:var(--tb-card)}
@@ -82,36 +92,53 @@
         .nav-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:48px;border-radius:14px;font-size:8px;font-weight:800;color:var(--tb-muted)}
         .nav-btn.active-icon{background:#087f5b;color:#fff}
 
-        #startup-loader{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#064e3b,#087f5b);transition:opacity .35s ease}
-        #startup-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
-        .loader-wrap{width:min(88vw,360px);text-align:center;padding:28px 22px;border-radius:28px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff}
-        .loader-logo{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;background:#fff;color:#087f5b}
-        .loader-track{height:10px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:16px}
-        #loader-fill{height:100%;width:0;background:#fde047;transition:width .08s linear}
+        /* NEW OPENING LOADER: ROYAL ORBITAL VAULT */
+        #startup-loader{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 25%,rgba(251,191,36,.22),transparent 45%),linear-gradient(160deg,#031d19 0%,#064e3b 55%,#042f2e 100%);transition:opacity .45s ease,transform .45s ease}
+        #startup-loader.hide{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
+        .royal-loader-box{width:min(88vw,340px);text-align:center;color:#fff}
+        .orbit-stage{position:relative;width:112px;height:112px;margin:0 auto 18px;display:grid;place-items:center}
+        .orbit-ring{position:absolute;inset:0;border-radius:50%;border:3px solid transparent;border-top-color:#fde047;border-right-color:rgba(253,224,71,.35);animation:orbitSpin 1.2s linear infinite}
+        .orbit-ring-inner{position:absolute;inset:12px;border-radius:50%;border:2px dashed rgba(167,243,208,.6);animation:orbitSpinReverse 2.2s linear infinite}
+        .royal-core{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#fef08a,#f59e0b,#b45309);color:#111827;box-shadow:0 0 32px rgba(251,191,36,.45);animation:corePulse 1.6s ease-in-out infinite}
+        @keyframes orbitSpin{to{transform:rotate(360deg)}}
+        @keyframes orbitSpinReverse{to{transform:rotate(-360deg)}}
+        @keyframes corePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+        .royal-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:16px}
+        #loader-fill{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#fde047,#34d399);transition:width .09s ease}
+        .loader-chips{display:flex;justify-content:center;gap:6px;margin-top:14px;font-size:10px;font-weight:700}
+        .loader-chip{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fef3c7}
     </style>
 </head>
 <body>
 
-    <!-- STARTUP LOADER -->
+    <!-- NEW OPENING LOADER -->
     <div id="startup-loader">
-        <div class="loader-wrap">
-            <div class="loader-logo"><i data-lucide="landmark" class="w-9 h-9"></i></div>
-            <div class="text-2xl font-black">টাকার ব্যাংক</div>
-            <div class="text-xs text-emerald-100 mt-1">টাকার ব্যাংক লোড হচ্ছে...</div>
-            <div class="loader-track"><div id="loader-fill"></div></div>
-            <div id="loader-percent" class="text-2xl font-black mt-3">1%</div>
-            <div id="loader-status" class="text-xs text-emerald-100 mt-1">অ্যাপ প্রস্তুত করা হচ্ছে...</div>
+        <div class="royal-loader-box">
+            <div class="orbit-stage">
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring-inner"></div>
+                <div class="royal-core"><i data-lucide="crown" class="w-8 h-8"></i></div>
+            </div>
+            <div class="text-2xl font-black tracking-wide">Money King</div>
+            <div id="loader-status" class="text-xs text-amber-200 mt-1">Vault সংযোগ যাচাই হচ্ছে...</div>
+            <div class="royal-bar"><div id="loader-fill"></div></div>
+            <div id="loader-percent" class="text-lg font-black text-amber-300 mt-2.5">0%</div>
+            <div class="loader-chips">
+                <span class="loader-chip">⚡ Live Sync</span>
+                <span class="loader-chip">🛡️ Secure</span>
+                <span class="loader-chip">👑 VIP Ready</span>
+            </div>
         </div>
     </div>
 
     <!-- HEADER -->
     <header>
         <div class="flex items-center gap-3">
-            <div class="tb-bank-logo"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+            <div class="tb-bank-logo"><i data-lucide="crown" class="w-5 h-5"></i></div>
             <div>
-                <h1 class="text-base font-black leading-tight">টাকার ব্যাংক</h1>
+                <h1 class="text-base font-black leading-tight">Money King</h1>
                 <div class="flex items-center gap-1.5 mt-0.5">
-                    <span id="header-level" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">BRONZE</span>
+                    <span id="header-level" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">BRONZE</span>
                     <span id="header-streak" class="text-[9px] font-bold text-amber-600">🔥 0d</span>
                 </div>
             </div>
@@ -126,13 +153,13 @@
     <!-- LIVE EARNINGS TICKER -->
     <div class="ticker-wrap">
         <div class="ticker-track">
-            <span>💸 Rakib • বিকাশ ৳১,৫০০ সম্পন্ন</span>
-            <span>🎁 Mim • Mystery Box ৳৭৫ জিতেছেন</span>
-            <span>🔥 Sabbir • 7-Day Streak ৳১৫০ বোনাস</span>
+            <span>👑 Money King • Rakib বিকাশ ৳১,৫০০ সম্পন্ন</span>
+            <span>🎁 Mim • Mystery Box ৳৮০ জিতেছেন</span>
+            <span>⛏️ Sabbir • Hourly Mining ৳৪৫ ক্লেইম করেছেন</span>
             <span>🏆 Nusrat • Diamond Level (+15% Boost)</span>
-            <span>💸 Rakib • বিকাশ ৳১,৫০০ সম্পন্ন</span>
-            <span>🎁 Mim • Mystery Box ৳৭৫ জিতেছেন</span>
-            <span>🔥 Sabbir • 7-Day Streak ৳১৫০ বোনাস</span>
+            <span>👑 Money King • Rakib বিকাশ ৳১,৫০০ সম্পন্ন</span>
+            <span>🎁 Mim • Mystery Box ৳৮০ জিতেছেন</span>
+            <span>⛏️ Sabbir • Hourly Mining ৳৪৫ ক্লেইম করেছেন</span>
             <span>🏆 Nusrat • Diamond Level (+15% Boost)</span>
         </div>
     </div>
@@ -156,6 +183,59 @@
                         <div id="level-bar" class="h-full bg-amber-300 transition-all duration-500" style="width:0%"></div>
                     </div>
                 </div>
+            </div>
+
+            <!-- DAILY ADS RIGHT UNDER BALANCE -->
+            <div class="tb-card space-y-3 border-emerald-500/35">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-[10px] font-black text-emerald-600 uppercase">দৈনিক বিজ্ঞাপন</p>
+                        <h3 class="text-base font-black">বিজ্ঞাপন দেখে আয় (৳৪০/অ্যাড)</h3>
+                    </div>
+                    <span id="ad-number" class="text-sm font-black text-emerald-600">0 / 20</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-emerald-500/15 overflow-hidden">
+                    <div id="ad-progress-fill" class="h-full bg-emerald-600 transition-all" style="width:0%"></div>
+                </div>
+                <p id="ad-status" class="text-[11px] text-[var(--tb-muted)]">আজকের বিজ্ঞাপন</p>
+                <button id="ad-watch-btn" onclick="watchNextAd()" class="w-full py-3 btn-green text-xs">বিজ্ঞাপন দেখুন</button>
+            </div>
+
+            <!-- ANNOUNCEMENT BANNER -->
+            <div class="tb-card flex items-center gap-3 border-amber-400/60 bg-amber-500/10 py-3">
+                <div class="w-9 h-9 rounded-xl bg-amber-500 text-black grid place-items-center flex-none"><i data-lucide="megaphone" class="w-4 h-4"></i></div>
+                <div class="text-xs leading-snug">
+                    <b class="block text-amber-700 dark:text-amber-300">Money King স্পেশাল অফার!</b>
+                    <span class="text-[10px] text-[var(--tb-muted)]">প্রতি ঘণ্টায় Mining Vault ও প্রতিদিন Scratch + Dice খেলে বেশি আয় করুন।</span>
+                </div>
+            </div>
+
+            <!-- HOURLY MINING VAULT -->
+            <div class="tb-card space-y-3">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <span class="text-[9px] font-black uppercase text-emerald-600">Hourly Bonus</span>
+                        <h3 class="text-sm font-black">⛏️ Daily Mining Vault</h3>
+                        <p class="text-[10px] text-[var(--tb-muted)]">প্রতি ১ ঘণ্টা পর পর ফ্রি ৳২০–৳৫০ ক্লেইম করুন</p>
+                    </div>
+                    <button id="mine-btn" onclick="claimMiningVault()" class="btn-gold px-3.5 py-2 text-xs">Claim</button>
+                </div>
+                <div class="flex justify-between items-center text-[10px] bg-emerald-500/10 rounded-xl px-3 py-2">
+                    <span class="font-bold">স্ট্যাটাস:</span>
+                    <b id="mine-status" class="text-emerald-700 dark:text-emerald-300">ক্লেইমের জন্য প্রস্তুত!</b>
+                </div>
+            </div>
+
+            <!-- VIP RANK BOOSTER INFO -->
+            <div class="tb-card flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-600 grid place-items-center"><i data-lucide="zap" class="w-4 h-4"></i></div>
+                    <div>
+                        <h3 class="text-xs font-black">⚡ VIP Rank Booster</h3>
+                        <p id="vip-next-text" class="text-[10px] text-[var(--tb-muted)]">পরবর্তী লেভেলের জন্য টাস্ক সম্পন্ন করুন</p>
+                    </div>
+                </div>
+                <button onclick="changePage('tasks-page')" class="btn-green px-3 py-1.5 text-[10px]">Go Tasks</button>
             </div>
 
             <!-- Daily Combo Goal -->
@@ -197,22 +277,6 @@
                 <div id="streak-grid" class="grid grid-cols-7 gap-1.5"></div>
             </div>
 
-            <!-- Ads Booster -->
-            <div class="tb-card space-y-3">
-                <div class="flex justify-between items-center">
-                    <div>
-                        <p class="text-[10px] font-black text-emerald-600 uppercase">দৈনিক বিজ্ঞাপন</p>
-                        <h3 class="text-base font-black">বিজ্ঞাপন দেখে আয় (৳৪০/অ্যাড)</h3>
-                    </div>
-                    <span id="ad-number" class="text-sm font-black text-emerald-600">0 / 20</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-emerald-500/15 overflow-hidden">
-                    <div id="ad-progress-fill" class="h-full bg-emerald-600 transition-all" style="width:0%"></div>
-                </div>
-                <p id="ad-status" class="text-[11px] text-[var(--tb-muted)]">আজকের বিজ্ঞাপন</p>
-                <button id="ad-watch-btn" onclick="watchNextAd()" class="w-full py-3 btn-green text-xs">বিজ্ঞাপন দেখুন</button>
-            </div>
-
             <!-- Achievement Badges -->
             <div class="tb-card space-y-3">
                 <div class="flex justify-between items-center">
@@ -239,7 +303,7 @@
             <div id="categorized-tasks" class="space-y-2.5"></div>
         </section>
 
-        <!-- LUCKY SPIN -->
+        <!-- LUCKY SPIN, SCRATCH & DICE -->
         <section id="spin-page" class="page-content hidden space-y-4 text-center">
             <div class="tb-card space-y-4">
                 <h2 class="text-lg font-black">🎡 Lucky Spin Wheel</h2>
@@ -250,6 +314,29 @@
                 <p id="spin-status" class="text-xs text-[var(--tb-muted)]">প্রতি ২৪ ঘণ্টায় ১ বার ফ্রি স্পিন করুন।</p>
                 <button id="spin-btn" onclick="runLuckySpin()" class="w-full py-3 btn-green text-xs">SPIN NOW</button>
             </div>
+
+            <!-- DAILY SCRATCH CARD -->
+            <div class="tb-card space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-sm font-black">✨ Daily Scratch Card</h3>
+                    <span class="text-[9px] font-bold text-amber-600 bg-amber-500/15 px-2 py-0.5 rounded-full">DAILY</span>
+                </div>
+                <div id="scratch-box" onclick="claimScratchCard()" class="scratch-card">
+                    <p id="scratch-title" class="text-sm font-black">ঘষুন ও জিতুন ৳১৫ – ৳১২০!</p>
+                    <p id="scratch-sub" class="text-[11px] opacity-85 mt-1">আজকের কার্ড ওপেন করতে এখানে ট্যাপ করুন</p>
+                </div>
+            </div>
+
+            <!-- LUCKY DICE ROLL -->
+            <div class="tb-card space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-sm font-black">🎲 Lucky Dice Roll</h3>
+                    <span class="text-[9px] font-bold text-emerald-600 bg-emerald-500/15 px-2 py-0.5 rounded-full">NEW</span>
+                </div>
+                <div id="dice-display" class="dice-box">🎲</div>
+                <p id="dice-status" class="text-xs text-[var(--tb-muted)]">ছক্কা চালিয়ে জিতুন (পয়েন্ট × ৳১৫)</p>
+                <button id="dice-btn" onclick="rollLuckyDice()" class="w-full py-3 btn-gold text-xs">ROLL DICE</button>
+            </div>
         </section>
 
         <!-- LEADERBOARD -->
@@ -257,7 +344,7 @@
             <div class="flex justify-between items-center">
                 <div>
                     <h2 class="text-lg font-black">Top 10 Leaderboard</h2>
-                    <p class="text-[10px] text-emerald-600 font-bold">Live Users</p>
+                    <p class="text-[10px] text-emerald-600 font-bold">Live Money King Users</p>
                 </div>
                 <div class="flex gap-1.5">
                     <button id="lb-earn-btn" onclick="switchLeaderboard('earners')" class="cat-tab active">Top Earners</button>
@@ -343,6 +430,15 @@
                 <p class="text-xs">মোট বৈধ রেফার: <b id="profile-ref-count">0</b></p>
             </div>
 
+            <!-- SUPPORT & COMMUNITY -->
+            <div class="tb-card space-y-2.5">
+                <h3 class="text-sm font-black">💬 সাপোর্ট ও কমিউনিটি</h3>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openSupportLink('https://t.me/takarbankoffical')" class="btn-green py-2.5 text-xs flex items-center justify-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> চ্যানেল</button>
+                    <button onclick="openSupportLink('https://t.me/takarbankpayment')" class="btn-gold py-2.5 text-xs flex items-center justify-center gap-1.5"><i data-lucide="badge-check" class="w-3.5 h-3.5"></i> পেমেন্ট প্রুফ</button>
+                </div>
+            </div>
+
             <div id="admin-broadcast-sec" class="tb-card space-y-3 hidden">
                 <h3 class="text-sm font-black">অ্যাডমিন ব্রডকাস্ট</h3>
                 <textarea id="broadcast-msg" placeholder="বার্তা লিখুন..." class="w-full p-3 rounded-xl border border-[var(--tb-line)] bg-transparent text-xs h-20"></textarea>
@@ -386,15 +482,16 @@
             serverTimestamp, getDocs, arrayUnion
         } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore.js";
 
+        /* FIREBASE CONFIG - MONEY KING */
         const firebaseConfig = {
-            apiKey: "AIzaSyCPQuyl1wYOl3qeYry91MLeK2I5gdHRpvA",
-            authDomain: "takarbank-b69dc.firebaseapp.com",
-            databaseURL: "https://takarbank-b69dc-default-rtdb.firebaseio.com",
-            projectId: "takarbank-b69dc",
-            storageBucket: "takarbank-b69dc.firebasestorage.app",
-            messagingSenderId: "727843739893",
-            appId: "1:727843739893:web:d2eb7cd43cfbf806e3cdbc",
-            measurementId: "G-YTY2VGHVY0"
+            apiKey: "AIzaSyArzXtbHwVl6I5yHAw32Yd8FPcv4dKZU5Q",
+            authDomain: "moneyking-69fcb.firebaseapp.com",
+            databaseURL: "https://moneyking-69fcb-default-rtdb.firebaseio.com",
+            projectId: "moneyking-69fcb",
+            storageBucket: "moneyking-69fcb.firebasestorage.app",
+            messagingSenderId: "469625507995",
+            appId: "1:469625507995:web:5bb48741d1cf801a6fb63e",
+            measurementId: "G-L7H5ZSPCZT"
         };
 
         const app = initializeApp(firebaseConfig);
@@ -404,12 +501,15 @@
         const BOT_TOKEN = "8604572597:AAFUfjLDl2XFV1t7rHHDJkiOcfIPZMQYI3s";
         const ADMIN_UID = "8958092354";
         const BOOST_MULTIPLIER = 15;
+        const MINE_COOLDOWN_MS = 60 * 60 * 1000;
 
         let userData = null;
         let currentCategory = 'all';
         let leaderboardMode = 'earners';
         let adCountdownRunning = false;
         let isSpinning = false;
+        let isDiceRolling = false;
+        let mineTimerInterval = null;
         let activeTimers = {};
         const uid = tg?.initDataUnsafe?.user?.id?.toString() || "dev_user";
         const $ = id => document.getElementById(id);
@@ -439,6 +539,8 @@
             { label:'৳200',amount:200,color:'#6366f1' }
         ];
 
+        const DICE_FACES = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+
         const TASK_LIST = [
             { id:'group', cat:'social', title:'অফিশিয়াল গ্রুপ', reward:90, url:'https://t.me/takarbankoffical', isJoin:true },
             { id:'pay',   cat:'social', title:'পেমেন্ট প্রমাণ', reward:90, url:'https://t.me/takarbankpayment', isJoin:true },
@@ -454,6 +556,7 @@
 
         const notify = (msg) => tg?.showAlert ? tg.showAlert(msg) : alert(msg);
         window.toggleTheme = () => document.body.classList.toggle('dark-vault');
+        window.openSupportLink = (url) => tg?.openTelegramLink?.(url) || window.open(url, '_blank');
 
         function getLevel(n) {
             if (n >= 60) return { name:'DIAMOND', next:100, pct:100, bonus:.15 };
@@ -478,6 +581,97 @@
             }
             return finalAmt;
         }
+
+        /* HOURLY MINING VAULT */
+        function renderMiningVault() {
+            const btn = $('mine-btn'), status = $('mine-status');
+            if (!btn || !status) return;
+            if (mineTimerInterval) clearInterval(mineTimerInterval);
+            const update = () => {
+                const last = Number(userData?.lastMineAt || 0);
+                const diff = Date.now() - last;
+                if (diff >= MINE_COOLDOWN_MS) {
+                    btn.disabled = false; btn.innerText = 'Claim';
+                    status.innerText = 'ক্লেইমের জন্য প্রস্তুত!';
+                } else {
+                    const left = Math.ceil((MINE_COOLDOWN_MS - diff) / 1000);
+                    const m = Math.floor(left / 60), s = left % 60;
+                    btn.disabled = true; btn.innerText = 'Wait';
+                    status.innerText = `পরবর্তী ক্লেইম: ${m}m ${s}s`;
+                }
+            };
+            update();
+            mineTimerInterval = setInterval(update, 1000);
+        }
+
+        window.claimMiningVault = async () => {
+            if (!userData) return;
+            const last = Number(userData.lastMineAt || 0);
+            if (Date.now() - last < MINE_COOLDOWN_MS) return notify("অনুগ্রহ করে টাইমার শেষ হওয়া পর্যন্ত অপেক্ষা করুন।");
+            const now = Date.now();
+            const reward = [20, 25, 30, 40, 50][Math.floor(Math.random() * 5)];
+            try { await updateDoc(doc(db, "users", uid), { lastMineAt: now }); }
+            catch (e) { userData.lastMineAt = now; }
+            const got = await addReward(reward, "Mining Vault", "Hourly Bonus");
+            renderMiningVault();
+            notify(`⛏️ Mining Vault থেকে ৳${got} ক্লেইম হয়েছে!`);
+        };
+
+        /* LUCKY DICE ROLL */
+        function renderDice() {
+            const btn = $('dice-btn'), status = $('dice-status');
+            if (!btn || !status || !userData) return;
+            const today = new Date().toDateString();
+            const done = userData.lastDiceDate === today;
+            btn.disabled = done;
+            btn.innerText = done ? 'আজকের রোল শেষ' : 'ROLL DICE';
+            if (done) status.innerText = 'আগামীকাল আবার ছক্কা চালাতে পারবেন।';
+        }
+
+        window.rollLuckyDice = async () => {
+            if (isDiceRolling || !userData) return;
+            const today = new Date().toDateString();
+            if (userData.lastDiceDate === today) return notify("আজকের Lucky Dice ইতিমধ্যে ব্যবহার করা হয়েছে!");
+            isDiceRolling = true;
+            $('dice-btn').disabled = true;
+            $('dice-display').classList.add('dice-spin');
+            setTimeout(async () => {
+                $('dice-display').classList.remove('dice-spin');
+                const num = Math.floor(Math.random() * 6) + 1;
+                $('dice-display').innerText = DICE_FACES[num - 1];
+                try { await updateDoc(doc(db, "users", uid), { lastDiceDate: today }); }
+                catch (e) { userData.lastDiceDate = today; }
+                const got = await addReward(num * 15, "Lucky Dice", `Rolled ${num}`);
+                $('dice-status').innerText = `🎉 আপনি ${num} পেয়েছেন! জিতেছেন ৳${got}`;
+                isDiceRolling = false;
+                renderDice();
+                notify(`🎲 ছক্কায় ${num} উঠেছে! ৳${got} যোগ হয়েছে!`);
+            }, 900);
+        };
+
+        /* DAILY SCRATCH CARD */
+        function renderScratchCard() {
+            const box = $('scratch-box');
+            if (!box || !userData) return;
+            const today = new Date().toDateString();
+            const done = userData.lastScratchDate === today;
+            box.classList.toggle('scratched', done);
+            $('scratch-title').innerText = done ? '✓ আজকের স্ক্র্যাচ কার্ড সম্পন্ন!' : 'ঘষুন ও জিতুন ৳১৫ – ৳১২০!';
+            $('scratch-sub').innerText = done ? 'আগামীকাল আবার নতুন কার্ড পাবেন।' : 'আজকের কার্ড ওপেন করতে এখানে ট্যাপ করুন';
+        }
+
+        window.claimScratchCard = async () => {
+            if (!userData) return;
+            const today = new Date().toDateString();
+            if (userData.lastScratchDate === today) return notify("আজকের স্ক্র্যাচ কার্ডটি ইতিমধ্যে ব্যবহার করেছেন!");
+            const prizes = [15, 25, 40, 60, 80, 120];
+            const won = prizes[Math.floor(Math.random() * prizes.length)];
+            try { await updateDoc(doc(db, "users", uid), { lastScratchDate: today }); }
+            catch (e) { userData.lastScratchDate = today; }
+            const got = await addReward(won, "Scratch Card", "Daily Prize");
+            renderScratchCard();
+            notify(`✨ স্ক্র্যাচ কার্ড থেকে ৳${got} জিতেছেন!`);
+        };
 
         /* MYSTERY BOXES */
         function renderMysteryBoxes() {
@@ -683,7 +877,7 @@
                     .sort((a, b) => b.boosted - a.boosted).slice(0, 10);
                 box.innerHTML = sorted.map((u, i) => `
                     <div class="tb-card flex justify-between items-center py-3">
-                        <div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-black flex items-center justify-center">${i+1}</span><div><p class="text-xs font-black">${u.name}</p><p class="text-[9px] text-[var(--tb-muted)]"></p></div></div>
+                        <div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full bg-emerald-500/15 text-emerald-700 text-[10px] font-black flex items-center justify-center">${i+1}</span><div><p class="text-xs font-black">${u.name}</p></div></div>
                         <span class="text-xs font-black text-emerald-600">${leaderboardMode === 'earners' ? '৳' + u.boosted.toLocaleString('en-US',{minimumFractionDigits:2}) : Math.round(u.boosted) + ' Refs'}</span>
                     </div>`).join('');
             };
@@ -718,7 +912,10 @@
             if (typeof window.show_10844896 !== 'function') return notify("Ad SDK লোড হচ্ছে...");
             adCountdownRunning = true; $('ad-watch-btn').disabled = true;
             try {
-                await window.show_10844896({ ymid: String(uid) });
+                const res = await window.show_10844896({ ymid: String(uid) });
+                if (res && res.reward_event_type === 'non_valued') {
+                    return notify("এই বিজ্ঞাপনে রিওয়ার্ড পাওয়া যায়নি।");
+                }
                 await updateDoc(doc(db, "users", uid), { adCount: isNew ? 1 : increment(1), totalTasksCompleted: increment(1), lastDate: today });
                 await addReward(40, "Ads Booster", "Video Ad");
                 notify("৳৪০ যোগ হয়েছে!");
@@ -776,12 +973,13 @@
             $('header-level').innerText = lvl.name; $('header-streak').innerText = `🔥 ${userData.streakCount || 0}d`;
             $('level-caption').innerText = `${lvl.name} (+${Math.round(lvl.bonus*100)}%)`;
             $('level-progress-text').innerText = `${tasks} / ${lvl.next} Tasks`; $('level-bar').style.width = `${lvl.pct}%`;
+            $('vip-next-text').innerText = lvl.name === 'DIAMOND' ? 'আপনি সর্বোচ্চ লেভেলে আছেন (+15% Boost)!' : `আর মাত্র ${Math.max(0, lvl.next - tasks)}টি টাস্ক করলেই লেভেল আপ!`;
 
             const today = new Date().toDateString();
             const adCount = userData.lastDate === today ? (userData.adCount || 0) : 0;
             $('ad-number').innerText = `${adCount} / 20`; $('ad-progress-fill').style.width = `${Math.min(100,(adCount/20)*100)}%`;
 
-            renderMysteryBoxes(); renderCombo(); renderMilestones(); renderStreak(); renderBadges(); renderTasks(); renderLeaderboard(); renderEarningsAndNotifs();
+            renderMiningVault(); renderMysteryBoxes(); renderCombo(); renderMilestones(); renderStreak(); renderBadges(); renderTasks(); renderLeaderboard(); renderEarningsAndNotifs(); renderScratchCard(); renderDice();
             lucide.createIcons();
         }
 
@@ -790,7 +988,7 @@
             $(id)?.classList.remove('hidden');
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active-icon', b.dataset.page === id));
             if (btn) { document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active-icon')); btn.classList.add('active-icon'); }
-            if (id === 'spin-page') drawWheel();
+            if (id === 'spin-page') { drawWheel(); renderScratchCard(); renderDice(); }
             if (id === 'leaderboard-page') renderLeaderboard();
             lucide.createIcons();
         };
@@ -799,11 +997,23 @@
 
         function runStartupLoader() {
             let p = 0;
+            const steps = [
+                [15, 'Vault সংযোগ যাচাই হচ্ছে...'],
+                [45, 'Firestore প্রোফাইল লোড হচ্ছে...'],
+                [75, 'বোনাস ও স্পিন সিস্টেম প্রস্তুত...'],
+                [100, 'Money King প্রস্তুত!']
+            ];
             const t = setInterval(() => {
-                p = Math.min(100, p + 2);
-                $('loader-fill').style.width = p + '%'; $('loader-percent').innerText = p + '%';
-                if (p >= 100) { clearInterval(t); setTimeout(() => $('startup-loader').classList.add('hide'), 280); }
-            }, 22);
+                p = Math.min(100, p + 4);
+                $('loader-fill').style.width = p + '%';
+                $('loader-percent').innerText = p + '%';
+                const currentStep = steps.find(([val]) => p <= val);
+                if (currentStep) $('loader-status').innerText = currentStep[1];
+                if (p >= 100) {
+                    clearInterval(t);
+                    setTimeout(() => $('startup-loader').classList.add('hide'), 320);
+                }
+            }, 35);
         }
 
         async function init() {
@@ -820,7 +1030,7 @@
                         uid, name: tg?.initDataUnsafe?.user?.first_name || "Agent",
                         balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0,
                         adCount: 0, tasksDone: [], joinedBonus: [], openedBoxes: [], earningsHistory: [], notifications: [],
-                        lastDate: new Date().toDateString(), joinedAt: serverTimestamp()
+                        lastMineAt: 0, lastDate: new Date().toDateString(), joinedAt: serverTimestamp()
                     });
                     if (refBy && refBy !== uid) {
                         const rRef = doc(db, "users", refBy);
@@ -829,7 +1039,7 @@
                 }
                 onSnapshot(ref, s => { if (s.exists()) { userData = s.data(); updateUI(); } });
             } catch (e) {
-                userData = { uid, name: "Agent", balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0 };
+                userData = { uid, name: "Agent", balance: 100, totalRefer: 0, totalTasksCompleted: 0, streakCount: 0, lastMineAt: 0 };
                 updateUI();
             }
         }
